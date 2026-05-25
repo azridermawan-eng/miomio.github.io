@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pribadi | Mahasiswa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --surface2: #1e1e24;
+      --border: rgba(255,255,255,0.08);
+      --accent: #c8a96e;
+      --accent2: #8b6c42;
+      --text: #f0ede8;
+      --muted: #8a8a95;
+      --tag-bg: rgba(200,169,110,0.1);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      padding: 80px 40px 60px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,169,110,0.07) 0%, transparent 65%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a96e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .avatar-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      margin: 0 auto 24px;
+      display: block;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface2);
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--accent);
+      margin: 0 auto 24px;
+      border: 3px solid var(--accent2);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .nim-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      background: var(--tag-bg);
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-color: var(--border);
+      background: var(--tag-bg);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container { grid-template-columns: 1fr; padding: 30px 20px; }
+      h1 { font-size: 1.8rem; }
+      header { padding: 50px 20px 40px; }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: rgba(200,169,110,0.2); }
+
+    .card.wide { grid-column: 1 / -1; }
+
+    .card-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    p { font-size: 15px; color: var(--muted); line-height: 1.8; }
+
+    /* ── INFO TABLE ── */
+    .info-row {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label {
+      color: var(--muted);
+      min-width: 90px;
+      font-size: 13px;
+    }
+
+    .info-value { color: var(--text); }
+
+    /* ── SKILLS LIST ── */
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .skill-list li {
+      padding: 5px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* ── HOBI LIST ── */
+    .hobi-list {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .hobi-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hobi-list li:last-child { border-bottom: none; }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── SOSMED ── */
+    .sosmed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .sosmed-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .sosmed-link:hover {
+      border-color: var(--accent2);
+      color: var(--accent);
+    }
+
+    .sosmed-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .ig { background: rgba(225,48,108,0.15); color: #e1306c; }
+    .yt { background: rgba(255,0,0,0.1); color: #ff4444; }
+    .li { background: rgba(10,102,194,0.15); color: #4a9fd4; }
+    .gh { background: rgba(255,255,255,0.08); color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .accent { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="avatar-fallback">AZ</div>
+    <h1>Muhammad Azri Dermawan</h1>
+    <div class="nim-badge">NIM · 2401010058</div>
+    <p class="tagline">Mahasiswa Teknik Elektro.</p>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#keahlian">Keahlian</a>
+    <a href="#hobi">Hobi</a>
+    <a href="#sosmed">Media Sosial</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- TENTANG -->
+    <div class="card wide" id="tentang">
+      <div class="card-label">Tentang</div>
+      <h2>Halo, Assalamualaikum, Saya Azri 👋</h2>
+      <p>
+        Saya adalah mahasiswa semester 4 Program Studi Teknik Elektro di Universitas Maritim Raja Ali Haji, Tannjung Pinang Kepulaun Riau Indonesia.
+     Saya lahir di tanjung balai karimun Tanggal 19 November 2006 bertepatan dengan 28 Syawal 1427 Hijriah , Saya sangat suka dalam hal kelistrikan dan dibidang Mekanik perbaikan alat.
+      </p>
+    </div>
+
+    <!-- INFO PRIBADI -->
+    <div class="card" id="info">
+      <div class="card-label">Info Pribadi</div>
+      <div class="info-row"><span class="info-label">Nama</span><span class="info-value">Muhammad Azri D</span></div>
+      <div class="info-row"><span class="info-label">NIM</span><span class="info-value">2401010058</span></div>
+      <div class="info-row"><span class="info-label">Prodi</span><span class="info-value">Teknik Elektro</span></div>
+      <div class="info-row"><span class="info-label">Semester</span><span class="info-value">4</span></div>
+      <div class="info-row"><span class="info-label">Asal</span><span class="info-value">Tanjung Balai karimun, KEPRI</span></div>
+    </div>
+
+    <!-- KEAHLIAN -->
+    <div class="card" id="keahlian">
+      <div class="card-label">Keahlian</div>
+      <ul class="skill-list">
+        <li>Electrical Installation</li>
+        <li>Software System Engineering</li>
+        <li>Electronics Maintenance & Repair</li>
+    </div>
+
+    <!-- HOBI -->
+    <div class="card" id="hobi">
+      <div class="card-label">Hobi</div>
+      <h2>Aktivitas Favorit</h2>
+      <ul class="hobi-list">
+        <li><span class="dot"></span>Membaca buku teknologi & fiksi</li>
+        <li><span class="dot"></span>Coding & membangun proyek pribadi</li>
+        <li><span class="dot"></span>Jalan Jalan </li>
+        <li><span class="dot"></span>Fotografi</li>
+        <li><span class="dot"></span>Tidur & olahraga</li>
+      </ul>
+    </div>
+
+    <!-- MEDIA SOSIAL -->
+    <div class="card wide" id="sosmed">
+      <div class="card-label">Media Sosial</div>
+      <h2>Terhubung Bersama Saya</h2>
+      <div class="sosmed-grid">
+        <a href="https://instagram.com/MHDZRIDRMWN" target="_blank" class="sosmed-link">
+          <span class="sosmed-icon ig">▶</span>
+          <div>
+            <div style="font-weight:500">Instagram</div>
+            <div style="font-size:12px;color:var(--muted)">@mhdzridrmwn</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/Muhammad Azri Dermawan" target="_blank" class="sosmed-link">
+          <span class="sosmed-icon li">in</span>
+          <div>
+            <div style="font-weight:500">LinkedIn</div>
+            <div style="font-size:12px;color:var(--muted)">Azri</div>
+          </div>
+        </a>
+        <a href="https://youtube.com/@
+BintikMusik" target="_blank" class="sosmed-link">
+          <span class="sosmed-icon gh">&lt;/&gt;</span>
+          <div>
+            <div style="font-weight:500">GitHub</div>
+            <div style="font-size:12px;color:var(--muted)">github.com/Mhdzridrmwn</div>
+          </div>
+        </a>
+        <a href="https://youtube.com/@
+BintikMusik" target="_blank" class="sosmed-link">
+          <span class="sosmed-icon yt">▶</span>
+          <div>
+            <div style="font-weight:500">YouTube</div>
+            <div style="font-size:12px;color:var(--muted)">@mhdzri</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 <span class="accent">Muhammad azri Dermawan</span> · Tugas Praktikum
+  </footer>
+
+</body>
+</html>
